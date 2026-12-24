@@ -1,0 +1,9 @@
+// every screen, in one language and size: L=en|tr  T=tag
+module.exports=async({g,shot,wait,ff,log})=>{const L=process.env.L||'en',T=process.env.T||L;const ev=(f,a)=>g.evaluate(f,a);
+await wait(1300);await ev(L=>{const u=__um;u.save.woken={fox:1,crane:1,stag:1};u.save.far=3;u.save.best={night:48210};u.ui.setLang(L);u.toMenu()},L);await ff(3);await wait(2600);await shot(T+'-menu');
+const over=()=>ev(()=>{const o=[];for(const e of document.querySelectorAll('#screens *,#hud *,#say *')){const r=e.getBoundingClientRect();if(r.width&&getComputedStyle(e).display!=='none'&&!e.closest('svg')&&!e.closest('#marks')&&(r.right>innerWidth+1||r.left<-1))o.push(e.tagName+'.'+e.className+' '+(e.textContent||'').slice(0,24)+' '+Math.round(r.left)+'..'+Math.round(r.right))}const s=document.querySelector('.scr');if(s&&s.scrollHeight>s.clientHeight+2)o.push('scrolls '+s.id+' '+s.scrollHeight+'>'+s.clientHeight);return o});
+const rep=async n=>{const o=await over();if(o.length)log(T,n,o.slice(0,5).join(' | '))};await rep('menu');
+for(const [n,s] of [['how','[data-a=how]'],['settings','[data-a=settings]'],['atlas','[data-a=atlas]'],['cont','[data-a=cont]']]){await ev(s=>document.querySelector(s).click(),s);await wait(150);await shot(T+'-'+n);await rep(n);await ev(()=>document.querySelector('.bk').click())}
+await ev(()=>{const u=__um;u.play('begin',0);u.bot=new u.Bot(u.sim,1)});await ff(3);await wait(400);await shot(T+'-hud');await rep('hud');await ev(()=>__um.pause());await wait(200);await shot(T+'-pause');await ev(()=>__um.resume());
+await ev(()=>{const s=__um.sim;for(const h of s.reg.hearts){h.cocoon=0;s.light(h)}});await ff(5);await wait(900);await shot(T+'-wake');await rep('wake');await ev(()=>{__um.bot=null});await ff(3.5);await wait(200);await shot(T+'-gift');await rep('gift');
+await ev(()=>{const u=__um,s=u.sim;s.finish(true);u.tick(1/60)});await ff(1);await wait(300);await shot(T+'-done');await rep('done');log(T,'ok')};

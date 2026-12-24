@@ -1,0 +1,2 @@
+import {Beast,buildBeastGeometry,SPECIES} from '../src/beasts.js';
+for(const id in SPECIES){const b=new Beast(id);const t=performance.now();const g=buildBeastGeometry(b.rig);let nan=0;for(const v of g.pos)if(!isFinite(v))nan++;console.log(id,'joints',b.rig.joints.length,'verts',g.pos.length/3,'tris',g.idx.length/3,(performance.now()-t|0)+'ms','nan',nan,'center',b.center.toArray().map(x=>+x.toFixed(2)).join(),'stars',b.rig.stars.length)}

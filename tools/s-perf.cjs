@@ -1,0 +1,4 @@
+// true frame cost at a fixed size: gl.finish-ed render time per land, plus JS time
+module.exports=async({g,wait,log})=>{await wait(2000);const out=[];for(let i=0;i<6;i++){await g.evaluate(i=>{const u=__um;u.save.tut=true;u.save.set.q='high';u.applySettings();u.play('begin',i);u.bot=new u.Bot(u.sim,1)},i);await wait(3500);
+out.push(i+': '+await g.evaluate(async()=>{const u=__um,gl=u.g.r.getContext(),px=new Uint8Array(4),js=[],gp=[];for(let k=0;k<90;k++){const a=performance.now();u.tick(1/60);const b=performance.now();u.g.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const c=performance.now();js.push(b-a);gp.push(c-b);if(k%15===0)await new Promise(r=>setTimeout(r,0))}const q=(a,p)=>a.sort((x,y)=>x-y)[Math.floor(a.length*p)].toFixed(1);return `${u.g.W}x${u.g.H} js med ${q(js,.5)} p95 ${q(js,.95)} | gpu med ${q(gp,.5)} p95 ${q(gp,.95)} max ${q(gp,.99)} ms, geo ${u.g.r.info.memory.geometries} tex ${u.g.r.info.memory.textures}`}))}
+log(out.join('\n'))};
